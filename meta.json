@@ -1,0 +1,7 @@
+{
+  "samples": 3000,
+  "train_size": 2400,
+  "test_size": 600,
+  "accuracy_on_synthetic_test": 0.9983333333333333,
+  "note": "This model was trained on a synthetic dataset generated locally. For production use, retrain with a real dataset (PhishTank / Kaggle)."
+}
