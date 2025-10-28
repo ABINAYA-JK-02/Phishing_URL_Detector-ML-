@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Phishing URL Detector</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    /* ====== Global Styles ====== */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top left, #0a0f1f, #000);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #00ffe0, #0077ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.subtitle {
+      color: #b0b0b0;
+      font-size: 1rem;
+      margin-bottom: 30px;
+    }
+
+    /* ====== Card Container ====== */
+    .card {
+      background: rgba(20, 25, 40, 0.9);
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      border-radius: 16px;
+      padding: 30px;
+      width: 90%;
+      max-width: 550px;
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      transition: all 0.4s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 0 40px rgba(0, 255, 255, 0.25);
+      transform: scale(1.02);
+    }
+
+    /* ====== Input and Button ====== */
+    form {
+      margin-top: 10px;
+    }
+
+    input[type="text"] {
+      width: 80%;
+      padding: 12px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      background: #121826;
+      color: #fff;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus {
+      border-color: #00ffe0;
+      box-shadow: 0 0 10px rgba(0, 255, 255, 0.4);
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 28px;
+      background: linear-gradient(90deg, #00ffe0, #0077ff);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #00ffb0, #00aaff);
+      transform: scale(1.05);
+    }
+
+    /* ====== Result Box ====== */
+    .result {
+      margin-top: 25px;
+      font-size: 1.4rem;
+      font-weight: 600;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .safe {
+      color: #00ffcc;
+      text-shadow: 0 0 10px #00ffcc;
+    }
+
+    .phishing {
+      color: #ff4d4d;
+      text-shadow: 0 0 10px #ff4d4d;
+    }
+
+    .confidence {
+      font-size: 0.9rem;
+      color: #a0a0a0;
+      margin-top: 5px;
+    }
+
+    /* ====== Footer ====== */
+    footer {
+      margin-top: 40px;
+      font-size: 0.8rem;
+      color: #777;
+    }
+
+    /* ====== Animation ====== */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🔒 Phishing URL Detector</h1>
+    <p class="subtitle">Analyze and detect if a URL is <strong>Safe</strong> or <strong>Phishing</strong></p>
+
+    <form method="POST" action="/predict">
+      <input type="text" name="url" placeholder="Enter a website URL (e.g. https://example.com)" required />
+      <br>
+      <button type="submit">🔍 Check URL</button>
+    </form>
+
+    {% if result %}
+      <div class="result {% if 'Phishing' in result %}phishing{% else %}safe{% endif %}">
+        {{ result }}
+      </div>
+      <div class="confidence">Confidence: {{ prob }}</div>
+      <div class="confidence">URL checked: {{ url }}</div>
+    {% endif %}
+
+    {% if error %}
+      <div class="result phishing">{{ error }}</div>
+    {% endif %}
+  </div>
+
+  
+</body>
+</html>
